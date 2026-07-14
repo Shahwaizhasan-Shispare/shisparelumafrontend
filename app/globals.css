@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Light, soft theme (Luma-inspired). Semantic colors live as CSS variables so the whole
+ * system is themed from one place; Tailwind maps `bg`, `surface`, `line`, `fg*` to these.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #faf9f7; /* warm off-white page */
+    --surface: #ffffff; /* cards, menus */
+    --surface-2: #f2f1ee; /* insets, hovers, chips */
+    --line: #e7e4de; /* soft warm borders */
+    --fg: #201f1d; /* primary text (warm near-black) */
+    --fg-muted: #6b6760; /* secondary text */
+    --fg-subtle: #837d72; /* tertiary / placeholders (kept readable, ~4:1 on white) */
+    --brand: #6d6ae0; /* soft indigo, readable on white */
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-fg antialiased;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(60rem 40rem at 85% -12%, rgba(132, 130, 224, 0.1), transparent 60%),
+      radial-gradient(52rem 40rem at -12% 8%, rgba(201, 143, 176, 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgba(132, 130, 224, 0.24);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm text-fg outline-none transition placeholder:text-fg-subtle focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-fg-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-grad px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-fg transition hover:bg-surface-2 active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-fg-muted transition hover:bg-surface-2 hover:text-fg;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-fg-muted;
+  }
+  .link {
+    @apply font-medium text-brand-600 transition hover:text-brand;
+  }
+}

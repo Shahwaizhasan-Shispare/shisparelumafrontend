@@ -1,0 +1,17 @@
+{
+  "name": "ShispareLuma",
+  "short_name": "ShispareLuma",
+  "description": "Event management & ticketing",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f7",
+  "theme_color": "#6d6ae0",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
